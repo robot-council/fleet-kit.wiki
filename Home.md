@@ -1,4 +1,4 @@
-Operator tools for a [Robot Council](https://github.com/robot-council/core) fleet. `seat-stage` brings a machine's seats back, resumed and joined to the fleet; `seat-pace` says whether the fleet's usage allowance is being spent faster or slower than a straight line to its reset. The code, the install instructions and what has and has not been verified are in the [repository README](https://github.com/robot-council/fleet-kit#readme).
+Operator tools for a [Robot Council](https://github.com/robot-council/core) fleet. `seat-stage` brings a machine's seats back, resumed and joined to the fleet; `seat-pace` says whether the fleet's usage allowance is being spent faster or slower than a straight line to its reset. The code, the install instructions and what has and has not been verified are in the [repository README](https://github.com/robot-council/fleet-kit).
 
 ## Pages
 
