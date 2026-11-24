@@ -80,7 +80,7 @@ machine, normally the hostname the machine enrolled with), compared without rega
 
 **How a fallback machine knows.** On each tick it asks the fleet, through the enrolled `robot-council`
 command, whether any machine *before it* in the list has an active session: `robot-council api GET
-/api/lanes --harness=<the account's harness>`, which lists the fleet's sessions with a `machine_label` and a
+/robot-council/api/lanes --harness=<the account's harness>`, which lists the fleet's sessions with a `machine_label` and a
 `status`. Only `active` counts; a `stale` session (one that has stopped answering) does not. If a machine
 before it is present, it prints `STANDBY account=<name> reading=<machine>` and reads nothing. If none is,
 it reads, logs and runs `on_change` as the account's reader. When the preferred machine returns, the next
