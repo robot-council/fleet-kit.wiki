@@ -174,7 +174,10 @@ not seen, and the **channels warning** ("Loading development channels … 1. I a
 development"). With `confirm_channels = true` (tmux and psmux, and not in `enter` mode) `seat-stage` reads
 the pane, matches the channels text (whitespace ignored, so a wrapped line still matches), chooses the local-development option, and reads the pane
 again to see it cleared. It never answers the folder-trust screen: it prints what it saw and leaves it
-for you. The channels warning did not appear on a repeat run in a directory where it had already been
+for you. The trust screen is recognized by its option, "Yes, I trust this folder" (Claude Code 2.1.327
+no longer asks "Is this a project you created or one you trust?"; the older question still matches).
+The channels warning comes after the trust screen, so a seat left at trust has not shown it yet:
+`seat-stage` says so and does not answer it later, and you answer it in the window. The channels warning did not appear on a repeat run in a directory where it had already been
 answered, so a missing prompt is reported, not treated as a failure.
 
 ## Which process holds a conversation
@@ -197,7 +200,9 @@ Reports, without editing anything: the multiplexer and `claude` on `PATH`; the m
 not already existing (staging refuses to touch one); each checkout existing; each `conversation`
 having a transcript under `~/.claude/projects`; no live process already holding a conversation
 (except in `when-free`, which waits); the channel's MCP server listed by `claude mcp list` in each
-checkout, with its `--project` and `--harness`, where it sets them, agreeing with the seats file;
+checkout, with its `--project` and `--harness`, where it sets them, agreeing with the seats file (the
+lists run four at a time, one run shared by seats with the same checkout, and the check prints how long
+they took);
 and `when-free` only where holders can be detected. Work
 locations being unique per machine is checked when the file is read.
 
